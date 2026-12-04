@@ -109,27 +109,38 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 PRODUCT_BUILD_PVMFW_IMAGE := true
 
+WITH_MICROG ?= false
+ifeq ($(WITH_MICROG),true)
+WITH_GMS := false
+endif
+WITH_GMS ?= true
+
 # Adaptive Connectivity Services (SCONE) and Google Fi (Tycho): vendor/gms
 # defines both modules in Android.mk, but gms_full.mk's PRODUCT_MANUFACTURER
 # filter doesn't match inside inherit-product. Install them from here, along
 # with SCONE's privileged-permission allowlist and stock's sysconfig entries.
+ifeq ($(WITH_GMS),true)
 PRODUCT_PACKAGES += \
     SCONE-v77459 \
     Tycho
 
 PRODUCT_COPY_FILES += \
     device/google/grizzly/configs/permissions/privapp-permissions-grizzly-scone.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-grizzly-scone.xml \
-    device/google/grizzly/configs/sysconfig/grizzly-scone.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/grizzly-scone.xml
+    device/google/grizzly/configs/sysconfig/grizzly-scone.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/grizzly-scone.xml \
+    device/google/grizzly/configs/sysconfig/disable-google-ota.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/disable-google-ota.xml
+else
+# Standalone privapp-permissions for kept stock Pixel hardware/carrier/camera/eSIM
+# priv-apps when vendor/gms is omitted (Vanilla / microG builds).
+PRODUCT_COPY_FILES += \
+    device/google/grizzly/configs/permissions/privapp-permissions-grizzly-vanilla-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-grizzly-vanilla-product.xml \
+    device/google/grizzly/configs/permissions/privapp-permissions-grizzly-vanilla-system_ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-grizzly-vanilla-system_ext.xml
+endif
 
 # HiLight, the light bar on the back: a Settings > System page for the stock
 # Pixel settings that the Google app (Gemini) and NotificationAttentionHelper
 # (calls from favorites) read.
 PRODUCT_PACKAGES += \
     HiLight
-
-# Keep Google Play services from preparing Google's OTAs (configs/sysconfig/disable-google-ota.xml).
-PRODUCT_COPY_FILES += \
-    device/google/grizzly/configs/sysconfig/disable-google-ota.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/disable-google-ota.xml
 
 # Characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
@@ -146,6 +157,11 @@ $(call inherit-product, vendor/google/grizzly-images/grizzly-images.mk)
 
 # Proprietary system_ext/product blobs (extract-files.py)
 $(call inherit-product, vendor/google/grizzly/grizzly-vendor.mk)
+
+# GMS-dependent Google AI / Assistant / Hotword / Now Playing blobs
+ifeq ($(WITH_GMS),true)
+$(call inherit-product-if-exists, vendor/google/grizzly-gms/grizzly-gms-vendor.mk)
+endif
 
 # Face unlock enrollment app's user types, from stock preinstalled-packages-tuscany.xml
 PRODUCT_COPY_FILES += \
