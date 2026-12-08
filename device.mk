@@ -115,6 +115,13 @@ WITH_GMS := false
 endif
 WITH_GMS ?= true
 
+# Satellite needs SCONE, so non-GMS builds ship no satellite service; hide the
+# feature the stock vendor image declares.
+ifneq ($(WITH_GMS),true)
+PRODUCT_COPY_FILES += \
+    device/google/grizzly/configs/sysconfig/satellite-unavailable-vanilla.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/satellite-unavailable-vanilla.xml
+endif
+
 # Adaptive Connectivity Services (SCONE) and Google Fi (Tycho): vendor/gms
 # defines both modules in Android.mk, but gms_full.mk's PRODUCT_MANUFACTURER
 # filter doesn't match inside inherit-product. Install them from here, along

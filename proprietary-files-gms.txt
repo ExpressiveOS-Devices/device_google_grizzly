@@ -19,6 +19,21 @@ product/priv-app/CreativeAssistant/CreativeAssistant.apk;PRESIGNED
 product/priv-app/PixelAIPrebuilt/PixelAIPrebuilt.apk;PRESIGNED
 product/priv-app/PixelSensePrebuilt/PixelSensePrebuilt.apk;PRESIGNED
 
+# Satellite (NTN). Stock's framework RRO names com.google.android.satellite as
+# config_satellite_service_package. That service gets its configuration from
+# Adaptive Connectivity Services (com.google.android.apps.scone, vendor/gms): on a
+# non-GMS build it can never connect and retries the bind every 10 seconds, so
+# satellite ships with GMS only. PixelSatelliteService runs as android.uid.system,
+# and MediaTek's service needs DEVICE_POWER, so both are re-signed with the
+# platform key, not PRESIGNED.
+# (satellite_sos.xml, the Satellite SOS feature declaration, comes from
+# vendor/gms, which installs the same path; shipping it here too breaks the
+# build with "overriding commands".)
+product/priv-app/SatelliteGateway-Phone-v96792000/SatelliteGateway-Phone-v96792000.apk;PRESIGNED
+system_ext/priv-app/PixelSatelliteService/PixelSatelliteService.apk
+system_ext/priv-app/VendorImplSatelliteService/VendorImplSatelliteService.apk
+product/etc/permissions/android.hardware.telephony.satellite.xml
+
 # Hotword and Now Playing
 product/app/NowPlayingPrebuilt/NowPlayingPrebuilt.apk;PRESIGNED
 product/etc/ambient/matcher_tah.leveldb
