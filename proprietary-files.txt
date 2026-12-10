@@ -20,6 +20,18 @@ system_ext/priv-app/SettingsGoogleFutureFaceEnroll/SettingsGoogleFutureFaceEnrol
 # vendor/gms ships its privapp allowlist; Google-signed, so PRESIGNED.
 product/priv-app/WfcActivation/WfcActivation.apk;PRESIGNED
 
+# Verizon. WfcActivation's Verizon flow (Wi-Fi calling emergency address) takes its
+# sign-in token from MyVerizonServices (com.verizon.mips.services, authority
+# com.verizon.services.loginclient); without it Wi-Fi calling cannot be turned on
+# with a Verizon or Verizon-MVNO SIM. VZWAPNLib is the com.vzw.apnlib library it uses.
+# Both are Verizon-signed, so PRESIGNED.
+product/app/VZWAPNLib/VZWAPNLib.apk;PRESIGNED
+product/etc/permissions/com.verizon.apn.xml
+product/etc/permissions/com.verizon.services.xml
+product/etc/permissions/features-verizon.xml
+system_ext/etc/permissions/vzw_mvs_permissions.xml
+system_ext/priv-app/MyVerizonServices/MyVerizonServices.apk;PRESIGNED
+
 # eSIM. EuiccGoogle (com.google.android.euicc) is the LPA: the only app with
 # android.service.euicc.EuiccService and the eSIM screens (add, switch, transfer).
 # Without it Settings' "Add SIM" and Setup Wizard's eSIM step resolve nothing,
