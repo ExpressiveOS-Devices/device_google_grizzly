@@ -1,9 +1,8 @@
-# All blobs are extracted from Google factory image CD1A.261005.003 (grizzly)
-# with ./extract-files.py <dumpyara dump>. Vendor, kernel and firmware are
-# stock images instead (extract-images.sh).
+# All blobs are extracted from Google factory image CP4A.261205.008.B2 (grizzly)
+# with ./extract-files.py <image-grizzly-*.zip or dumpyara dump>. Vendor, kernel
+# and firmware are stock images instead (extract-images.sh).
 
 # Carrier setup and settings
-product/etc/sysconfig/preinstalled-packages-pixel-carrier.xml
 product/priv-app/CarrierSettings/CarrierSettings.apk;PRESIGNED
 # CarrierSetup is platform-signed on stock and requests MANAGE_NETWORK_POLICY, a
 # signature-only permission it can't get under stock's per-device key on our build.
@@ -42,10 +41,9 @@ system_ext/priv-app/EuiccSupportPixelPermissions/EuiccSupportPixelPermissions.ap
 # the whitechapel audio extension HAL, which AOSP ImsMedia lacks (calls ended
 # with CODE_MEDIA_INIT_FAILED). It shares android.uid.phone, so it must NOT be
 # PRESIGNED: extract-utils re-signs it with our platform key.
-system_ext/etc/sysconfig/preinstalled-packages-pixelimsmedia.xml
 system_ext/lib64/libpixelimsmedia.so
 system_ext/lib64/vendor.google.whitechapel.audio.audioext@4.0.so
-system_ext/lib64/vendor.google.whitechapel.audio.extension-V8-ndk.so
+system_ext/lib64/vendor.google.whitechapel.audio.extension-V10-ndk.so
 system_ext/priv-app/PixelImsMediaService/PixelImsMediaService.apk
 
 # Modem (MediaTek RIL glue, Pixel modem service). grilservice, ril-extension and
@@ -62,9 +60,6 @@ system_ext/etc/permissions/com.google.android.modem.pms.xml
 system_ext/etc/permissions/com.google.android.rilextension.xml
 system_ext/etc/permissions/google-ril.xml
 system_ext/etc/permissions/privapp-permlist_com.google.android.grilservice.xml
-system_ext/etc/sysconfig/preinstalled-packages-gril.xml
-system_ext/etc/sysconfig/preinstalled-packages-pixel-modem-service.xml
-system_ext/etc/sysconfig/preinstalled-packages-ril.xml
 system_ext/framework/com.google.android.modem.pms.lib.jar
 system_ext/framework/google-ril.jar
 system_ext/lib64/libmtkproperty.so
@@ -155,21 +150,16 @@ system_ext/etc/init/sconed.rc
 # Camera extension and Pixel camera libraries. Google Camera and Pixel Camera
 # Services declare these as optional shared libraries. Every declaration points
 # at one of the jars below, so none names a missing file.
-product/etc/permissions/androidx.camera.extensions.impl.xml
 product/etc/permissions/com.google.pixel.camera.connectivity.impl.xml
 product/etc/permissions/com.google.pixel.camera.services.cameraidremapper.impl.xml
 product/etc/permissions/com.google.pixel.camera.services.lyricconfigprovider.impl.xml
-product/etc/sysconfig/preinstalled-packages-camera-services-base.xml
-product/etc/sysconfig/preinstalled-packages-camera-services-common.xml
 product/priv-app/GoogleCamera/GoogleCamera.apk;OVERRIDES=Camera2;PRESIGNED
 product/priv-app/PixelCameraServices/PixelCameraServices.apk;PRESIGNED
 system_ext/etc/permissions/com.google.android.camera.extensions.xml
-system_ext/etc/permissions/com.google.android.camerax.extensions.xml
 system_ext/etc/permissions/com.google.pixel.camera.connectivity.xml
 system_ext/etc/permissions/com.google.pixel.camera.services.cameraidremapper.xml
 system_ext/etc/permissions/com.google.pixel.camera.services.lyricconfigprovider.xml
 system_ext/framework/com.google.android.camera.extensions.jar
-system_ext/framework/com.google.android.camerax.extensions.jar
 system_ext/framework/com.google.pixel.camera.connectivity.jar
 system_ext/framework/com.google.pixel.camera.services.cameraidremapper.jar
 system_ext/framework/com.google.pixel.camera.services.lyricconfigprovider.jar
