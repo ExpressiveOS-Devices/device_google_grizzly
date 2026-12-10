@@ -30,3 +30,9 @@ product/priv-app/HotwordEnrollmentXGoogleFUSIONPro/HotwordEnrollmentXGoogleFUSIO
 system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/etc/sysconfig/preinstalled-packages-hotword-google-fusion-pro.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
+
+# Google Camera: GApps builds only. Non-GMS builds ship an open-source camera app
+# instead (Pixel Camera Services and the camera extension libraries stay in
+# proprietary-files.txt, so a user-installed Google Camera still works).
+product/priv-app/GoogleCamera/GoogleCamera.apk;OVERRIDES=Camera2;PRESIGNED
+product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml
