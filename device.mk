@@ -134,6 +134,11 @@ else
 PRODUCT_COPY_FILES += \
     device/google/grizzly/configs/permissions/privapp-permissions-grizzly-vanilla-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-grizzly-vanilla-product.xml \
     device/google/grizzly/configs/permissions/privapp-permissions-grizzly-vanilla-system_ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-grizzly-vanilla-system_ext.xml
+
+# Pixel experience feature flags, which vendor/gms's sysconfig declares on GApps
+# builds and the kept stock telephony/eSIM/satellite apps check.
+PRODUCT_COPY_FILES += \
+    device/google/grizzly/configs/sysconfig/pixel-experience-vanilla.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel-experience-vanilla.xml
 endif
 
 # HiLight, the light bar on the back: a Settings > System page for the stock
