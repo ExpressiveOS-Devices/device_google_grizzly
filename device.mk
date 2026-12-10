@@ -122,6 +122,7 @@ WITH_GMS ?= true
 ifeq ($(WITH_GMS),true)
 PRODUCT_PACKAGES += \
     SCONE-v77459 \
+    SystemUIOverlayGrizzlyGms \
     Tycho
 
 PRODUCT_COPY_FILES += \
