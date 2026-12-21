@@ -15,6 +15,10 @@
     <string name="hilight_calls_summary">When a starred contact calls you</string>
     <string name="hilight_messages_title">Messages from favorites</string>
     <string name="hilight_messages_summary">When a starred contact sends you a message</string>
+    <string name="pattern_pulse">Pulse</string>
+    <string name="pattern_breathe">Breathe</string>
+    <string name="pattern_blink">Blink</string>
+    <string name="pattern_sweep">Swirl</string>
     <string name="hilight_preview_title">Preview</string>
     <string name="hilight_preview_summary">Play a short animation on the light bar</string>
     <string name="hilight_footer">If you\'re sensitive to flashing or bright light, you may want to leave HiLight off.</string>
