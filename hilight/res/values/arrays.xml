@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Matt Evangelisti
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- In the order of Palette.COLORS. -->
+    <string-array name="hilight_color_names" translatable="false">
+        <item>@string/color_blue</item>
+        <item>@string/color_teal</item>
+        <item>@string/color_green</item>
+        <item>@string/color_yellow</item>
+        <item>@string/color_orange</item>
+        <item>@string/color_red</item>
+        <item>@string/color_pink</item>
+        <item>@string/color_purple</item>
+    </string-array>
+
+    <string-array name="hilight_duration_names" translatable="false">
+        <item>@string/duration_5s</item>
+        <item>@string/duration_10s</item>
+        <item>@string/duration_30s</item>
+        <item>@string/duration_1m</item>
+    </string-array>
+    <string-array name="hilight_duration_values" translatable="false">
+        <item>5000</item>
+        <item>10000</item>
+        <item>30000</item>
+        <item>60000</item>
+    </string-array>
+</resources>

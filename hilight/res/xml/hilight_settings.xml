@@ -37,6 +37,23 @@
             android:title="@string/hilight_messages_title"
             android:summary="@string/hilight_messages_summary"
             android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="hilight_app_notifications"
+            android:title="@string/hilight_apps_switch_title"
+            android:summary="@string/hilight_apps_switch_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hilight_category_apps"
+        android:title="@string/hilight_category_apps">
+
+        <Preference
+            android:key="hilight_add_app"
+            android:order="10000"
+            android:title="@string/hilight_add_app"
+            android:icon="@drawable/ic_hilight_add" />
     </PreferenceCategory>
 
     <Preference

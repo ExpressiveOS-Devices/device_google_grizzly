@@ -11,6 +11,14 @@
     <!-- For the preview animation. -->
     <uses-permission android:name="android.permission.CONTROL_DEVICE_LIGHTS" />
 
+    <!-- To list the apps a rule can be made for. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:label="@string/hilight_title"
         android:icon="@drawable/ic_hilight"
@@ -39,6 +47,17 @@
                 android:name="com.android.settings.profile"
                 android:value="primary_profile_only" />
         </activity>
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:label="@string/hilight_pick_app_title"
+            android:theme="@style/Theme.HiLight.Expressive"
+            android:exported="false" />
+
+        <activity
+            android:name=".AppRuleActivity"
+            android:theme="@style/Theme.HiLight.Expressive"
+            android:exported="false" />
 
         <!-- Lights the bar for notifications from apps with a rule. -->
         <service
