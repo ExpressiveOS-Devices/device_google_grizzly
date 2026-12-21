@@ -18,7 +18,8 @@ import android.provider.Settings
 object HiLightSettings {
     const val KEY_GEMINI = "light_animation_feedback_enabled"
     const val KEY_FAVORITE_CALLS = "light_animation_favorite_calls_enabled"
-    val TRIGGERS = listOf(KEY_GEMINI, KEY_FAVORITE_CALLS)
+    const val KEY_FAVORITE_MESSAGES = "light_animation_favorite_messages_enabled"
+    val TRIGGERS = listOf(KEY_GEMINI, KEY_FAVORITE_CALLS, KEY_FAVORITE_MESSAGES)
 
     private fun previous(key: String) = "$key.previous"
 

@@ -13,6 +13,8 @@
     <string name="hilight_gemini_summary">While Gemini is listening and responding</string>
     <string name="hilight_calls_title">Calls from favorites</string>
     <string name="hilight_calls_summary">When a starred contact calls you</string>
+    <string name="hilight_messages_title">Messages from favorites</string>
+    <string name="hilight_messages_summary">When a starred contact sends you a message</string>
     <string name="hilight_preview_title">Preview</string>
     <string name="hilight_preview_summary">Play a short animation on the light bar</string>
     <string name="hilight_footer">If you\'re sensitive to flashing or bright light, you may want to leave HiLight off.</string>

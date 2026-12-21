@@ -45,6 +45,8 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
             HiLightSettings.KEY_GEMINI to findPreference<SwitchPreferenceCompat>("hilight_gemini")!!,
             HiLightSettings.KEY_FAVORITE_CALLS to
                 findPreference<SwitchPreferenceCompat>("hilight_favorite_calls")!!,
+            HiLightSettings.KEY_FAVORITE_MESSAGES to
+                findPreference<SwitchPreferenceCompat>("hilight_favorite_messages")!!,
         )
         triggers.forEach { (key, pref) ->
             pref.setOnPreferenceChangeListener { _, newValue ->
