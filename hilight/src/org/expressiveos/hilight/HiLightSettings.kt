@@ -19,7 +19,10 @@ object HiLightSettings {
     const val KEY_GEMINI = "light_animation_feedback_enabled"
     const val KEY_FAVORITE_CALLS = "light_animation_favorite_calls_enabled"
     const val KEY_FAVORITE_MESSAGES = "light_animation_favorite_messages_enabled"
-    val TRIGGERS = listOf(KEY_GEMINI, KEY_FAVORITE_CALLS, KEY_FAVORITE_MESSAGES)
+    /** Ours, read by [HiLightListener]: light the bar for apps that have a rule. */
+    const val KEY_APP_NOTIFICATIONS = "hilight_app_notifications_enabled"
+    val TRIGGERS = listOf(KEY_GEMINI, KEY_FAVORITE_CALLS, KEY_FAVORITE_MESSAGES,
+        KEY_APP_NOTIFICATIONS)
 
     private fun previous(key: String) = "$key.previous"
 
