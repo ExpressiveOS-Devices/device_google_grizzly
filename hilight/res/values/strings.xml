@@ -29,6 +29,7 @@
     <string name="hilight_rule_preview">Preview</string>
     <string name="hilight_rule_preview_summary">Play this light on the bar now</string>
     <string name="hilight_rule_remove">Remove app</string>
+    <string name="color_app">App\'s own colour</string>
     <string name="color_blue">Blue</string>
     <string name="color_teal">Teal</string>
     <string name="color_green">Green</string>

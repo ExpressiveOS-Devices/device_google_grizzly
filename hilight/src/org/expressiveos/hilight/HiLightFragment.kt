@@ -116,7 +116,6 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
             val pref = appsCategory.getPreference(i)
             if (pref !== addApp) appsCategory.removePreference(pref)
         }
-        val colorNames = resources.getStringArray(R.array.hilight_color_names)
         rules.all()
             .map { it to appLabel(context, it.pkg).toString() }
             .sortedBy { it.second.lowercase() }
@@ -130,8 +129,7 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
                     } catch (e: android.content.pm.PackageManager.NameNotFoundException) {
                         null
                     }
-                    val color = Palette.COLORS.indexOf(rule.color).takeIf { it >= 0 }
-                        ?.let { colorNames[it] } ?: ""
+                    val color = Palette.name(context, rule.color)
                     summary = if (rule.enabled) {
                         getString(R.string.hilight_rule_summary, getString(rule.pattern.label), color)
                     } else {

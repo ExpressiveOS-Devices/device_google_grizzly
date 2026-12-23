@@ -6,6 +6,7 @@
 package org.expressiveos.hilight
 
 import android.content.Context
+import android.graphics.Color
 import android.util.Log
 import org.json.JSONArray
 import org.json.JSONException
@@ -24,8 +25,14 @@ data class AppRule(
     }
 }
 
-/** The colours offered for rules: saturated ones, which look clean on the bar (white does not). */
+/**
+ * The colours offered for rules: saturated ones, which look clean on the bar (white does not), and
+ * [APP_COLOR], the posting app's own accent colour.
+ */
 object Palette {
+    /** Stored instead of a colour: use the notification's accent colour, or [DEFAULT] if it has none. */
+    const val APP_COLOR = 0
+
     val COLORS = intArrayOf(
         0xFF2962FF.toInt(), // blue
         0xFF00D1B2.toInt(), // teal
@@ -37,6 +44,21 @@ object Palette {
         0xFF7C4DFF.toInt(), // purple
     )
     val DEFAULT = COLORS[0]
+
+    /** Every stored value the colour list offers, in the order of R.array.hilight_color_names. */
+    val CHOICES = intArrayOf(APP_COLOR) + COLORS
+
+    /** The colour to light: [color] itself, or for [APP_COLOR] the app's [appColor] if it has one. */
+    fun resolve(color: Int, appColor: Int?): Int = when {
+        color != APP_COLOR -> color
+        appColor != null && Color.alpha(appColor) != 0 -> appColor or 0xFF000000.toInt()
+        else -> DEFAULT
+    }
+
+    fun name(context: Context, color: Int): String {
+        val names = context.resources.getStringArray(R.array.hilight_color_names)
+        return CHOICES.indexOf(color).takeIf { it >= 0 }?.let { names[it] } ?: ""
+    }
 }
 
 /**
@@ -64,7 +86,18 @@ class RuleStore(context: Context) {
 
     fun put(rule: AppRule) = save(all().filterNot { it.pkg == rule.pkg } + rule)
 
-    fun remove(pkg: String) = save(all().filterNot { it.pkg == pkg })
+    fun remove(pkg: String) {
+        save(all().filterNot { it.pkg == pkg })
+        prefs.edit().remove(KEY_SEEN_COLOR + pkg).apply()
+    }
+
+    /** The accent colour of the app's last notification, so a preview can show the real colour. */
+    fun seenColor(pkg: String): Int? =
+        if (prefs.contains(KEY_SEEN_COLOR + pkg)) prefs.getInt(KEY_SEEN_COLOR + pkg, 0) else null
+
+    fun setSeenColor(pkg: String, color: Int) {
+        if (color != seenColor(pkg)) prefs.edit().putInt(KEY_SEEN_COLOR + pkg, color).apply()
+    }
 
     private fun save(rules: List<AppRule>) {
         val array = JSONArray()
@@ -95,6 +128,7 @@ class RuleStore(context: Context) {
         const val TAG = "HiLight"
         const val PREFS = "app_rules"
         const val KEY_RULES = "rules"
+        const val KEY_SEEN_COLOR = "seen_color:"
         const val VERSION = 1
     }
 }

@@ -62,7 +62,7 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
             update { it.copy(enabled = on) }
         }
         findPreference<ListPreference>("rule_color")!!.apply {
-            entryValues = Palette.COLORS.map { it.toString() }.toTypedArray()
+            entryValues = Palette.CHOICES.map { it.toString() }.toTypedArray()
             setOnPreferenceChangeListener { _, value ->
                 update { it.copy(color = (value as String).toInt()) }
                 true
@@ -84,7 +84,8 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
             isVisible = player.isAvailable
             setOnPreferenceClickListener {
                 val rule = currentRule()
-                player.play(Effects.build(player, rule.pattern, rule.color, rule.durationMs))
+                val color = Palette.resolve(rule.color, rules.seenColor(pkg))
+                player.play(Effects.build(player, rule.pattern, color, rule.durationMs))
                 true
             }
         }

@@ -72,7 +72,10 @@ class HiLightListener : NotificationListenerService() {
         if (last != null && now - last < COOLDOWN_MS) return
         lastLit[sbn.packageName] = now
 
-        val effect = Effects.build(player, rule.pattern, rule.color, rule.durationMs)
+        val appColor = n.color.takeIf { it != Notification.COLOR_DEFAULT }
+        appColor?.let { rules.setSeenColor(sbn.packageName, it) }
+        val color = Palette.resolve(rule.color, appColor)
+        val effect = Effects.build(player, rule.pattern, color, rule.durationMs)
         if (player.play(effect)) playingKey = sbn.key
     }
 
