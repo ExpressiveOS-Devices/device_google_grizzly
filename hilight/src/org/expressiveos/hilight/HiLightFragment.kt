@@ -144,5 +144,9 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
                 })
             }
         appsCategory.isEnabled = enabled
+        // The category alone does not grey out rows added to it later, so set each row too.
+        for (i in 0 until appsCategory.preferenceCount) {
+            appsCategory.getPreference(i).isEnabled = enabled
+        }
     }
 }
