@@ -52,6 +52,11 @@
     <string name="pattern_breathe">Breathe</string>
     <string name="pattern_blink">Blink</string>
     <string name="pattern_sweep">Swirl</string>
+    <string name="hilight_category_quiet">Quiet hours</string>
+    <string name="hilight_quiet_title">Quiet hours</string>
+    <string name="hilight_quiet_summary">Apps you chose don\'t light the bar at these times</string>
+    <string name="hilight_quiet_start">Start</string>
+    <string name="hilight_quiet_end">End</string>
     <string name="hilight_preview_title">Preview</string>
     <string name="hilight_preview_summary">Play a short animation on the light bar</string>
     <string name="hilight_footer">If you\'re sensitive to flashing or bright light, you may want to leave HiLight off.</string>

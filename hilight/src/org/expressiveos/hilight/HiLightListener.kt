@@ -29,6 +29,8 @@ import android.service.notification.StatusBarNotification
  * Rules with reminders light the bar again every few minutes while any of the app's lighting
  * notifications is still there, until the screen turns on, they are all dismissed, or
  * [REMIND_FOR_MS] has passed.
+ *
+ * During [QuietHours] app rules don't light the bar, and reminders that fall in them stay dark.
  */
 class HiLightListener : NotificationListenerService() {
 
@@ -83,6 +85,7 @@ class HiLightListener : NotificationListenerService() {
         if (ranking.importance < NotificationManager.IMPORTANCE_DEFAULT) return
         if (!ranking.matchesInterruptionFilter() || ranking.isSuspended) return
         if (getSystemService(PowerManager::class.java).isInteractive) return
+        if (QuietHours(this).isQuiet()) return
 
         val appColor = n.color.takeIf { it != Notification.COLOR_DEFAULT }
         appColor?.let { rules.setSeenColor(sbn.packageName, it) }
@@ -140,8 +143,10 @@ class HiLightListener : NotificationListenerService() {
         val color = Palette.resolve(rule.color, rules.seenColor(pkg))
         val effect = Effects.build(player, rule.pattern, color,
             minOf(rule.durationMs, REMINDER_LIGHT_MS))
-        if (player.play(effect)) playingKey = reminder.keys.first()
-        lastLit[pkg] = now
+        if (!QuietHours(this).isQuiet() && player.play(effect)) {
+            playingKey = reminder.keys.first()
+            lastLit[pkg] = now
+        }
         schedule(pkg, rule.remindMinutes)
     }
 

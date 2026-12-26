@@ -5,7 +5,10 @@
 
 package org.expressiveos.hilight
 
+import android.app.TimePickerDialog
 import android.database.ContentObserver
+import android.text.format.DateFormat
+import java.time.LocalTime
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -26,6 +29,11 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
     private lateinit var appsCategory: PreferenceCategory
     private lateinit var addApp: Preference
     private lateinit var rules: RuleStore
+    private lateinit var quietHours: QuietHours
+    private lateinit var quietCategory: PreferenceCategory
+    private lateinit var quietSwitch: SwitchPreferenceCompat
+    private lateinit var quietStart: Preference
+    private lateinit var quietEnd: Preference
 
     private val resolver get() = requireContext().contentResolver
 
@@ -72,6 +80,28 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
             }
         }
 
+        quietHours = QuietHours(requireContext())
+        quietCategory = findPreference("hilight_category_quiet")!!
+        quietSwitch = findPreference<SwitchPreferenceCompat>("hilight_quiet")!!.apply {
+            setOnPreferenceChangeListener { _, newValue ->
+                quietHours.enabled = newValue as Boolean
+                refresh()
+                true
+            }
+        }
+        quietStart = findPreference<Preference>("hilight_quiet_start")!!.apply {
+            setOnPreferenceClickListener {
+                pickTime(quietHours.start) { quietHours.start = it }
+                true
+            }
+        }
+        quietEnd = findPreference<Preference>("hilight_quiet_end")!!.apply {
+            setOnPreferenceClickListener {
+                pickTime(quietHours.end) { quietHours.end = it }
+                true
+            }
+        }
+
         previewPref = findPreference<Preference>("hilight_preview")!!.apply {
             isVisible = preview.isAvailable
             setOnPreferenceClickListener {
@@ -103,10 +133,33 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
             pref.isEnabled = enabled
         }
         previewPref.isEnabled = enabled
-        refreshApps(enabled && HiLightSettings.isOn(resolver, HiLightSettings.KEY_APP_NOTIFICATIONS))
+        val appsOn = enabled && HiLightSettings.isOn(resolver, HiLightSettings.KEY_APP_NOTIFICATIONS)
+        refreshApps(appsOn)
+        refreshQuietHours(appsOn)
         if (!enabled) {
             preview.stop()
         }
+    }
+
+    private fun refreshQuietHours(appsOn: Boolean) {
+        quietSwitch.isChecked = quietHours.enabled
+        quietStart.summary = formatTime(quietHours.start)
+        quietEnd.summary = formatTime(quietHours.end)
+        quietSwitch.isEnabled = appsOn
+        quietStart.isEnabled = appsOn && quietHours.enabled
+        quietEnd.isEnabled = appsOn && quietHours.enabled
+    }
+
+    private fun formatTime(minutes: Int): String = DateFormat.getTimeFormat(requireContext())
+        .format(java.util.Date.from(LocalTime.of(minutes / 60, minutes % 60)
+            .atDate(java.time.LocalDate.now())
+            .atZone(java.time.ZoneId.systemDefault()).toInstant()))
+
+    private fun pickTime(minutes: Int, onPicked: (Int) -> Unit) {
+        TimePickerDialog(requireContext(), { _, hour, minute ->
+            onPicked(hour * 60 + minute)
+            refresh()
+        }, minutes / 60, minutes % 60, DateFormat.is24HourFormat(requireContext())).show()
     }
 
     /** One row per app rule, above "Add app"; they open the rule's page. */

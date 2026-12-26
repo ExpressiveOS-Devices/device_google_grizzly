@@ -56,6 +56,25 @@
             android:icon="@drawable/ic_hilight_add" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="hilight_category_quiet"
+        android:title="@string/hilight_category_quiet">
+
+        <SwitchPreferenceCompat
+            android:key="hilight_quiet"
+            android:title="@string/hilight_quiet_title"
+            android:summary="@string/hilight_quiet_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="hilight_quiet_start"
+            android:title="@string/hilight_quiet_start" />
+
+        <Preference
+            android:key="hilight_quiet_end"
+            android:title="@string/hilight_quiet_end" />
+    </PreferenceCategory>
+
     <Preference
         android:key="hilight_preview"
         android:title="@string/hilight_preview_title"
