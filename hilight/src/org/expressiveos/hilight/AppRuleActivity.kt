@@ -9,6 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
@@ -109,6 +112,27 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
 
     private fun currentRule(): AppRule = rules.get(pkg) ?: AppRule(pkg)
 
+    /**
+     * The colour's name with a dot in the colour the bar will show. For the app's own colour that
+     * is the colour of its last notification, or blue (and a note) until it has posted one.
+     */
+    private fun colorSummary(rule: AppRule): CharSequence {
+        val seen = rules.seenColor(pkg)
+        val shown = Palette.resolve(rule.color, seen)
+        val text = SpannableStringBuilder()
+        val dotStart = text.length
+        text.append("\u25CF")
+        text.setSpan(ForegroundColorSpan(shown), dotStart, text.length,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.append("  ").append(Palette.name(requireContext(), rule.color))
+        if (rule.color == Palette.APP_COLOR) {
+            text.append(" · ").append(getString(
+                if (seen != null) R.string.hilight_app_color_seen
+                else R.string.hilight_app_color_not_seen))
+        }
+        return text
+    }
+
     private fun update(change: (AppRule) -> AppRule) {
         rules.put(change(currentRule()))
         refresh()
@@ -119,7 +143,7 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
         findPreference<MainSwitchPreference>("rule_enabled")!!.isChecked = rule.enabled
         findPreference<ListPreference>("rule_color")!!.apply {
             value = rule.color.toString()
-            summary = entry ?: ""
+            summary = colorSummary(rule)
             isEnabled = rule.enabled
         }
         findPreference<ListPreference>("rule_pattern")!!.apply {
