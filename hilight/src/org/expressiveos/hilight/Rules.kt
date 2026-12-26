@@ -19,6 +19,8 @@ data class AppRule(
     val color: Int = Palette.DEFAULT,
     val pattern: Pattern = Pattern.PULSE,
     val durationMs: Long = DEFAULT_DURATION_MS,
+    /** Minutes between reminder lights while the notification is unseen, or 0 for none. */
+    val remindMinutes: Int = 0,
 ) {
     companion object {
         const val DEFAULT_DURATION_MS = 10_000L
@@ -63,7 +65,8 @@ object Palette {
 
 /**
  * The per-app rules, kept as one JSON document in the app's own preferences:
- * `{"version": 1, "rules": [{"pkg": …, "enabled": …, "color": …, "pattern": …, "durationMs": …}]}`.
+ * `{"version": 1, "rules": [{"pkg": …, "enabled": …, "color": …, "pattern": …, "durationMs": …,
+ * "remindMinutes": …}]}`.
  * Unknown fields are ignored and missing ones take their defaults, so later versions can add
  * fields (contacts, keywords, quiet hours) without a migration.
  */
@@ -112,6 +115,7 @@ class RuleStore(context: Context) {
         .put("color", rule.color)
         .put("pattern", rule.pattern.key)
         .put("durationMs", rule.durationMs)
+        .put("remindMinutes", rule.remindMinutes)
 
     private fun fromJson(o: JSONObject): AppRule? {
         val pkg = o.optString("pkg").takeIf { it.isNotEmpty() } ?: return null
@@ -121,6 +125,7 @@ class RuleStore(context: Context) {
             color = o.optInt("color", Palette.DEFAULT),
             pattern = Pattern.fromKey(o.optString("pattern")),
             durationMs = o.optLong("durationMs", AppRule.DEFAULT_DURATION_MS),
+            remindMinutes = o.optInt("remindMinutes", 0),
         )
     }
 

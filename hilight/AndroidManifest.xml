@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <!-- For the preview animation. -->
     <uses-permission android:name="android.permission.CONTROL_DEVICE_LIGHTS" />
+    <!-- Reminder lights must fire on time while the phone dozes. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <!-- To list the apps a rule can be made for. -->
     <queries>
@@ -69,5 +71,10 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- Wakes the listener for a reminder light. -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
     </application>
 </manifest>

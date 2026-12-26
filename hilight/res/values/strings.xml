@@ -26,6 +26,10 @@
     <string name="hilight_rule_color">Colour</string>
     <string name="hilight_rule_pattern">Pattern</string>
     <string name="hilight_rule_duration">Light for</string>
+    <string name="hilight_rule_remind">Remind until seen</string>
+    <string name="remind_off">Off</string>
+    <string name="remind_2m">Every 2 minutes</string>
+    <string name="remind_5m">Every 5 minutes</string>
     <string name="hilight_rule_preview">Preview</string>
     <string name="hilight_rule_preview_summary">Play this light on the bar now</string>
     <string name="hilight_rule_remove">Remove app</string>

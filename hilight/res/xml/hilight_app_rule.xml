@@ -29,6 +29,13 @@
         android:entryValues="@array/hilight_duration_values"
         android:persistent="false" />
 
+    <ListPreference
+        android:key="rule_remind"
+        android:title="@string/hilight_rule_remind"
+        android:entries="@array/hilight_remind_names"
+        android:entryValues="@array/hilight_remind_values"
+        android:persistent="false" />
+
     <Preference
         android:key="rule_preview"
         android:title="@string/hilight_rule_preview"

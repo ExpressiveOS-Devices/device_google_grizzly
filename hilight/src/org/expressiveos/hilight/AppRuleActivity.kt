@@ -83,6 +83,10 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
             update { it.copy(durationMs = (value as String).toLong()) }
             true
         }
+        findPreference<ListPreference>("rule_remind")!!.setOnPreferenceChangeListener { _, value ->
+            update { it.copy(remindMinutes = (value as String).toInt()) }
+            true
+        }
         findPreference<Preference>("rule_preview")!!.apply {
             isVisible = player.isAvailable
             setOnPreferenceClickListener {
@@ -153,6 +157,11 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
         }
         findPreference<ListPreference>("rule_duration")!!.apply {
             value = rule.durationMs.toString()
+            summary = entry ?: ""
+            isEnabled = rule.enabled
+        }
+        findPreference<ListPreference>("rule_remind")!!.apply {
+            value = rule.remindMinutes.toString()
             summary = entry ?: ""
             isEnabled = rule.enabled
         }

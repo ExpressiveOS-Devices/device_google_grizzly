@@ -29,4 +29,15 @@
         <item>30000</item>
         <item>60000</item>
     </string-array>
+
+    <string-array name="hilight_remind_names" translatable="false">
+        <item>@string/remind_off</item>
+        <item>@string/remind_2m</item>
+        <item>@string/remind_5m</item>
+    </string-array>
+    <string-array name="hilight_remind_values" translatable="false">
+        <item>0</item>
+        <item>2</item>
+        <item>5</item>
+    </string-array>
 </resources>
