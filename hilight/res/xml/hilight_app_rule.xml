@@ -11,6 +11,10 @@
         android:title="@string/hilight_rule_switch"
         android:persistent="false" />
 
+    <Preference
+        android:key="rule_app_color"
+        android:title="@string/hilight_app_color_title" />
+
     <ListPreference
         android:key="rule_color"
         android:title="@string/hilight_rule_color"

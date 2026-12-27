@@ -8,6 +8,8 @@ package org.expressiveos.hilight
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -64,6 +66,11 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
         findPreference<MainSwitchPreference>("rule_enabled")!!.addOnSwitchChangeListener { _, on ->
             update { it.copy(enabled = on) }
         }
+        findPreference<Preference>("rule_app_color")!!.setOnPreferenceClickListener {
+            update { it.copy(color = Palette.APP_COLOR) }
+            playRule()
+            true
+        }
         findPreference<ListPreference>("rule_color")!!.apply {
             entryValues = Palette.CHOICES.map { it.toString() }.toTypedArray()
             setOnPreferenceChangeListener { _, value ->
@@ -90,9 +97,7 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
         findPreference<Preference>("rule_preview")!!.apply {
             isVisible = player.isAvailable
             setOnPreferenceClickListener {
-                val rule = currentRule()
-                val color = Palette.resolve(rule.color, rules.seenColor(pkg))
-                player.play(Effects.build(player, rule.pattern, color, rule.durationMs))
+                playRule()
                 true
             }
         }
@@ -116,25 +121,44 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
 
     private fun currentRule(): AppRule = rules.get(pkg) ?: AppRule(pkg)
 
-    /**
-     * The colour's name with a dot in the colour the bar will show. For the app's own colour that
-     * is the colour of its last notification, or blue (and a note) until it has posted one.
-     */
+    /** Plays the current rule on the bar, in the colour it would light now. */
+    private fun playRule() {
+        if (!player.isAvailable) return
+        val rule = currentRule()
+        val color = Palette.resolve(rule.color, rules.seenColor(pkg))
+        player.play(Effects.build(player, rule.pattern, color, rule.durationMs))
+    }
+
+    /** The colour's name after a dot in the colour the bar will show. */
     private fun colorSummary(rule: AppRule): CharSequence {
-        val seen = rules.seenColor(pkg)
-        val shown = Palette.resolve(rule.color, seen)
+        val shown = Palette.resolve(rule.color, rules.seenColor(pkg))
         val text = SpannableStringBuilder()
-        val dotStart = text.length
         text.append("\u25CF")
-        text.setSpan(ForegroundColorSpan(shown), dotStart, text.length,
-            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(ForegroundColorSpan(shown), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         text.append("  ").append(Palette.name(requireContext(), rule.color))
-        if (rule.color == Palette.APP_COLOR) {
-            text.append(" · ").append(getString(
-                if (seen != null) R.string.hilight_app_color_seen
-                else R.string.hilight_app_color_not_seen))
-        }
         return text
+    }
+
+    /**
+     * A circle for the app's own colour: filled with the accent colour of its last notification,
+     * or an empty dashed ring until it has posted one.
+     */
+    private fun appColorIcon(seen: Int?): GradientDrawable {
+        val density = resources.displayMetrics.density
+        val outline = requireContext().obtainStyledAttributes(
+            intArrayOf(android.R.attr.textColorSecondary)).use { it.getColor(0, Color.GRAY) }
+        return GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            val size = (ICON_DP * density).toInt()
+            setSize(size, size)
+            if (seen != null) {
+                setColor(Palette.resolve(Palette.APP_COLOR, seen))
+                setStroke((density).toInt().coerceAtLeast(1), outline)
+            } else {
+                setColor(Color.TRANSPARENT)
+                setStroke((2 * density).toInt(), outline, 3 * density, 3 * density)
+            }
+        }
     }
 
     private fun update(change: (AppRule) -> AppRule) {
@@ -145,6 +169,14 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
     private fun refresh() {
         val rule = currentRule()
         findPreference<MainSwitchPreference>("rule_enabled")!!.isChecked = rule.enabled
+        val seen = rules.seenColor(pkg)
+        findPreference<Preference>("rule_app_color")!!.apply {
+            icon = appColorIcon(seen)
+            summary = getString(
+                if (seen != null) R.string.hilight_app_color_seen
+                else R.string.hilight_app_color_not_seen)
+            isEnabled = rule.enabled
+        }
         findPreference<ListPreference>("rule_color")!!.apply {
             value = rule.color.toString()
             summary = colorSummary(rule)
@@ -168,6 +200,8 @@ class AppRuleFragment : SettingsBasePreferenceFragment() {
         findPreference<Preference>("rule_preview")!!.isEnabled = rule.enabled
     }
 }
+
+private const val ICON_DP = 28
 
 /** The app's name, or its package name if it is not installed. */
 fun appLabel(context: Context, pkg: String): CharSequence = try {

@@ -34,8 +34,9 @@
     <string name="hilight_rule_preview_summary">Play this light on the bar now</string>
     <string name="hilight_rule_remove">Remove app</string>
     <string name="color_app">App\'s own colour</string>
-    <string name="hilight_app_color_seen">from its last notification</string>
-    <string name="hilight_app_color_not_seen">blue until it posts a notification</string>
+    <string name="hilight_app_color_title">App\'s colour</string>
+    <string name="hilight_app_color_seen">From its last notification. Tap to use and preview it</string>
+    <string name="hilight_app_color_not_seen">Shows after its next notification. Until then, App\'s own colour lights blue</string>
     <string name="color_blue">Blue</string>
     <string name="color_teal">Teal</string>
     <string name="color_green">Green</string>
