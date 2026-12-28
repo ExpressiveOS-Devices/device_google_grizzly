@@ -96,7 +96,9 @@ class HiLightListener : NotificationListenerService() {
         if (last != null && now - last < COOLDOWN_MS) return
         lastLit[sbn.packageName] = now
 
-        val color = Palette.resolve(rule.color, appColor)
+        // A notification without an accent colour of its own (an app's group summary, say) uses
+        // the app's last known colour, so "App's own colour" stays the same colour for the app.
+        val color = Palette.resolve(rule.color, appColor ?: rules.seenColor(sbn.packageName))
         val effect = Effects.build(player, rule.pattern, color, rule.durationMs)
         if (player.play(effect)) playingKey = sbn.key
     }
