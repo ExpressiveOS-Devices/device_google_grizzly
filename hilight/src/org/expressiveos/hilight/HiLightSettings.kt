@@ -5,8 +5,12 @@
 
 package org.expressiveos.hilight
 
+import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.ContentResolver
+import android.content.Context
 import android.provider.Settings
+import android.util.Log
 
 /**
  * The HiLight settings, as stock Pixel Settings stores them: one Settings.Secure
@@ -34,6 +38,23 @@ object HiLightSettings {
     }
 
     fun isEnabled(cr: ContentResolver): Boolean = TRIGGERS.any { isOn(cr, it) }
+
+    /**
+     * Gives [HiLightListener] notification access when lighting for apps is on. The framework's
+     * default listener list is a single overlayable string that other overlays (the launcher's)
+     * also set, so the app cannot rely on being in it; switching app lighting on is the consent.
+     */
+    fun grantListenerAccessIfNeeded(context: Context) {
+        if (!isOn(context.contentResolver, KEY_APP_NOTIFICATIONS)) return
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        val listener = ComponentName(context, HiLightListener::class.java)
+        if (nm.isNotificationListenerAccessGranted(listener)) return
+        try {
+            nm.setNotificationListenerAccessGranted(listener, true)
+        } catch (e: SecurityException) {
+            Log.w("HiLight", "Couldn't give the listener notification access", e)
+        }
+    }
 
     fun setEnabled(cr: ContentResolver, enabled: Boolean) {
         if (enabled) {

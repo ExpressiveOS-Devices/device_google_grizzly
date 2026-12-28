@@ -51,6 +51,7 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
             if (isChecked != HiLightSettings.isEnabled(resolver)) {
                 HiLightSettings.setEnabled(resolver, isChecked)
             }
+            HiLightSettings.grantListenerAccessIfNeeded(requireContext())
             refresh()
         }
 
@@ -66,6 +67,7 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
         triggers.forEach { (key, pref) ->
             pref.setOnPreferenceChangeListener { _, newValue ->
                 HiLightSettings.set(resolver, key, newValue as Boolean)
+                HiLightSettings.grantListenerAccessIfNeeded(requireContext())
                 refresh()
                 true
             }

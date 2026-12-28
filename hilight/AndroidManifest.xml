@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.CONTROL_DEVICE_LIGHTS" />
     <!-- Reminder lights must fire on time while the phone dozes. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- To give HiLightListener notification access when app lighting is switched on. -->
+    <uses-permission android:name="android.permission.MANAGE_NOTIFICATION_LISTENERS" />
 
     <!-- To list the apps a rule can be made for. -->
     <queries>
