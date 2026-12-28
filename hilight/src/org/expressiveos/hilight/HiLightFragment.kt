@@ -118,6 +118,8 @@ class HiLightFragment : SettingsBasePreferenceFragment() {
         HiLightSettings.TRIGGERS.forEach {
             resolver.registerContentObserver(Settings.Secure.getUriFor(it), false, observer)
         }
+        // App lighting may already be on without access, e.g. after its setting was restored
+        HiLightSettings.grantListenerAccessIfNeeded(requireContext())
         refresh()
     }
 
