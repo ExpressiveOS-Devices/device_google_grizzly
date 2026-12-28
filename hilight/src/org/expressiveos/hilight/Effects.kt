@@ -57,6 +57,7 @@ object Effects {
                 }
             }
         }
+        require(passes.isNotEmpty()) { "No ring LEDs to build an effect for" }
         val passMs = passes.first().sumOf { it.first }
         val iterations = (durationMs / passMs).toInt().coerceAtLeast(1)
         val builder = MultiLightEffect.Builder().setIterations(iterations)
