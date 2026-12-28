@@ -143,8 +143,7 @@ class HiLightListener : NotificationListenerService() {
             return
         }
         val color = Palette.resolve(rule.color, rules.seenColor(pkg))
-        val effect = Effects.build(player, rule.pattern, color,
-            minOf(rule.durationMs, REMINDER_LIGHT_MS))
+        val effect = Effects.build(player, rule.pattern, color, rule.durationMs)
         if (!QuietHours(this).isQuiet() && player.play(effect)) {
             playingKey = reminder.keys.first()
             lastLit[pkg] = now
@@ -184,8 +183,6 @@ class HiLightListener : NotificationListenerService() {
         private const val COOLDOWN_MS = 30_000L
         /** Reminders stop after this long, so a forgotten notification doesn't light all night. */
         private const val REMIND_FOR_MS = 30 * 60_000L
-        /** A reminder is a short light, however long the rule's first light is. */
-        private const val REMINDER_LIGHT_MS = 5_000L
         const val REMINDER_SCHEME = "hilight-remind"
 
         /** The connected listener, for [ReminderReceiver]. */
