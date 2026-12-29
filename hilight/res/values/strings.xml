@@ -3,9 +3,9 @@
   SPDX-FileCopyrightText: 2026 Daryl Denson
   SPDX-License-Identifier: Apache-2.0
 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="hilight_title">HiLight</string>
-    <string name="hilight_summary">Light bar on the back for Gemini and calls from favorites</string>
+    <string name="hilight_summary">Light bar on the back for Gemini, favorites and apps you choose</string>
     <string name="hilight_intro">The light bar on the back of your phone glows so you can tell what\'s happening even when the phone is face down.</string>
     <string name="hilight_main_switch">Use HiLight</string>
     <string name="hilight_category_when">Light up for</string>
@@ -13,6 +13,51 @@
     <string name="hilight_gemini_summary">While Gemini is listening and responding</string>
     <string name="hilight_calls_title">Calls from favorites</string>
     <string name="hilight_calls_summary">When a starred contact calls you</string>
+    <string name="hilight_messages_title">Messages from favorites</string>
+    <string name="hilight_messages_summary">When a starred contact sends you a message</string>
+    <string name="hilight_apps_switch_title">Notifications from apps</string>
+    <string name="hilight_apps_switch_summary">From the apps you choose below, while the screen is off</string>
+    <string name="hilight_category_apps">Apps</string>
+    <string name="hilight_add_app">Add app</string>
+    <string name="hilight_pick_app_title">Choose an app</string>
+    <string name="hilight_rule_off">Off</string>
+    <string name="hilight_rule_summary"><xliff:g id="pattern">%1$s</xliff:g> · <xliff:g id="color">%2$s</xliff:g></string>
+    <string name="hilight_rule_switch">Light up for this app</string>
+    <string name="hilight_rule_color">Colour</string>
+    <string name="hilight_rule_pattern">Pattern</string>
+    <string name="hilight_rule_duration">Light for</string>
+    <string name="hilight_rule_remind">Remind until seen</string>
+    <string name="remind_off">Off</string>
+    <string name="remind_2m">Every 2 minutes</string>
+    <string name="remind_5m">Every 5 minutes</string>
+    <string name="hilight_rule_preview">Preview</string>
+    <string name="hilight_rule_preview_summary">Play this light on the bar now</string>
+    <string name="hilight_rule_remove">Remove app</string>
+    <string name="color_app">App\'s own colour</string>
+    <string name="hilight_app_color_title">App\'s colour</string>
+    <string name="hilight_app_color_seen">From its last notification. Tap to use and preview it</string>
+    <string name="hilight_app_color_not_seen">Shows after its next notification. Until then, App\'s own colour lights blue</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_green">Green</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="duration_5s">5 seconds</string>
+    <string name="duration_10s">10 seconds</string>
+    <string name="duration_30s">30 seconds</string>
+    <string name="duration_1m">1 minute</string>
+    <string name="pattern_pulse">Pulse</string>
+    <string name="pattern_breathe">Breathe</string>
+    <string name="pattern_blink">Blink</string>
+    <string name="pattern_sweep">Swirl</string>
+    <string name="hilight_category_quiet">Quiet hours</string>
+    <string name="hilight_quiet_title">Quiet hours</string>
+    <string name="hilight_quiet_summary">Apps you chose don\'t light the bar at these times</string>
+    <string name="hilight_quiet_start">Start</string>
+    <string name="hilight_quiet_end">End</string>
     <string name="hilight_preview_title">Preview</string>
     <string name="hilight_preview_summary">Play a short animation on the light bar</string>
     <string name="hilight_footer">If you\'re sensitive to flashing or bright light, you may want to leave HiLight off.</string>

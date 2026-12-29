@@ -10,6 +10,18 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <!-- For the preview animation. -->
     <uses-permission android:name="android.permission.CONTROL_DEVICE_LIGHTS" />
+    <!-- Reminder lights must fire on time while the phone dozes. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- To give HiLightListener notification access when app lighting is switched on. -->
+    <uses-permission android:name="android.permission.MANAGE_NOTIFICATION_LISTENERS" />
+
+    <!-- To list the apps a rule can be made for. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
 
     <application
         android:label="@string/hilight_title"
@@ -39,5 +51,32 @@
                 android:name="com.android.settings.profile"
                 android:value="primary_profile_only" />
         </activity>
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:label="@string/hilight_pick_app_title"
+            android:theme="@style/Theme.HiLight.Expressive"
+            android:exported="false" />
+
+        <activity
+            android:name=".AppRuleActivity"
+            android:theme="@style/Theme.HiLight.Expressive"
+            android:exported="false" />
+
+        <!-- Lights the bar for notifications from apps with a rule. -->
+        <service
+            android:name=".HiLightListener"
+            android:label="@string/hilight_title"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Wakes the listener for a reminder light. -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
     </application>
 </manifest>

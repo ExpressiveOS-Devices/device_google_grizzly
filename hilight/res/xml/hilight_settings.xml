@@ -31,6 +31,48 @@
             android:title="@string/hilight_calls_title"
             android:summary="@string/hilight_calls_summary"
             android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="hilight_favorite_messages"
+            android:title="@string/hilight_messages_title"
+            android:summary="@string/hilight_messages_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="hilight_app_notifications"
+            android:title="@string/hilight_apps_switch_title"
+            android:summary="@string/hilight_apps_switch_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hilight_category_apps"
+        android:title="@string/hilight_category_apps">
+
+        <Preference
+            android:key="hilight_add_app"
+            android:order="10000"
+            android:title="@string/hilight_add_app"
+            android:icon="@drawable/ic_hilight_add" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hilight_category_quiet"
+        android:title="@string/hilight_category_quiet">
+
+        <SwitchPreferenceCompat
+            android:key="hilight_quiet"
+            android:title="@string/hilight_quiet_title"
+            android:summary="@string/hilight_quiet_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="hilight_quiet_start"
+            android:title="@string/hilight_quiet_start" />
+
+        <Preference
+            android:key="hilight_quiet_end"
+            android:title="@string/hilight_quiet_end" />
     </PreferenceCategory>
 
     <Preference

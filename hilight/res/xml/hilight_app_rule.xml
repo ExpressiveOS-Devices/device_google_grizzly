@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Matt Evangelisti
+  SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="rule_enabled"
+        android:title="@string/hilight_rule_switch"
+        android:persistent="false" />
+
+    <Preference
+        android:key="rule_app_color"
+        android:title="@string/hilight_app_color_title" />
+
+    <ListPreference
+        android:key="rule_color"
+        android:title="@string/hilight_rule_color"
+        android:entries="@array/hilight_color_names"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="rule_pattern"
+        android:title="@string/hilight_rule_pattern"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="rule_duration"
+        android:title="@string/hilight_rule_duration"
+        android:entries="@array/hilight_duration_names"
+        android:entryValues="@array/hilight_duration_values"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="rule_remind"
+        android:title="@string/hilight_rule_remind"
+        android:entries="@array/hilight_remind_names"
+        android:entryValues="@array/hilight_remind_values"
+        android:persistent="false" />
+
+    <Preference
+        android:key="rule_preview"
+        android:title="@string/hilight_rule_preview"
+        android:summary="@string/hilight_rule_preview_summary" />
+
+    <Preference
+        android:key="rule_remove"
+        android:title="@string/hilight_rule_remove" />
+</PreferenceScreen>
